@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pig Stock | Music & Artists</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <div class="header" id="top">
+        <h1>Pig Stock</h1>
+        <p class="tagline">A place for music lovers.</p>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="resume.html">Résumé</a>
+            <a href="quiz.html">Music Quiz</a>
+            <a href="#music">Explore Music</a>
+        </nav>
+    </div>
+
+    <!-- INTRODUCTION -->
+    <div class="intro">
+        <h2>Welcome to the Pig Stock!</h2>
+        <p>
+            Music brings people together. Whether you love rock, hip-hop,
+            pop, country, or something completely different, there is
+            always something new to discover. Pig Stock is a place to
+            explore artists, genres, and the music that makes life better.
+        </p>
+
+        <a class="main-button" href="#music">Explore the Music</a>
+    </div>
+
+    <!-- MUSIC SECTION -->
+    <div class="content-section" id="music">
+        <h2>Explore the World of Music</h2>
+
+        <p>
+            Every genre has its own personality. Here are a few popular
+            styles and what makes them unique.
+        </p>
+
+        <div class="music-card">
+            <img
+                src="https://images.unsplash.com/photo-1524368535928-5b5e00ddc76b?auto=format&fit=crop&w=1000&q=85"
+                alt="Crowd enjoying a live music concert">
+
+            <h3>Rock</h3>
+            <p>
+                Rock music is known for powerful guitars, energetic
+                performances, and unforgettable choruses.
+            </p>
+        </div>
+
+        <div class="music-card">
+            <img
+                src="https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&fit=crop&w=1000&q=85"
+                alt="Singer performing on stage">
+
+            <h3>Pop</h3>
+            <p>
+                Pop music often features catchy melodies, memorable
+                hooks, and songs that get stuck in your head.
+            </p>
+        </div>
+
+        <div class="music-card">
+            <img
+                src="https://images.unsplash.com/photo-1511379938547-c1f69419868d?auto=format&fit=crop&w=1000&q=85"
+                alt="Music recording studio">
+
+            <h3>Hip-Hop</h3>
+            <p>
+                Hip-hop combines rhythm, lyrics, beats, and storytelling
+                to create a constantly evolving genre.
+            </p>
+        </div>
+    </div>
+
+    <!-- NESTED LIST -->
+    <div class="content-section list-section">
+        <h2>Music Genres and Their Sounds</h2>
+        <p>Music can be divided into many different styles. Explore a few examples:</p>
+
+        <ul>
+            <li>Rock
+                <ol>
+                    <li>Classic Rock</li>
+                    <li>Alternative Rock</li>
+                    <li>Indie Rock</li>
+                </ol>
+            </li>
+
+            <li>Hip-Hop
+                <ol>
+                    <li>Old-School Hip-Hop</li>
+                    <li>Trap</li>
+                    <li>Conscious Hip-Hop</li>
+                </ol>
+            </li>
+
+            <li>Pop
+                <ol>
+                    <li>Dance Pop</li>
+                    <li>Synth-Pop</li>
+                    <li>Indie Pop</li>
+                </ol>
+            </li>
+        </ul>
+    </div>
+
+    <!-- VIDEO -->
+    <div class="video-container">
+    <iframe
+        src="https://www.youtube.com/embed/cf-xzokmHfc?si=MQOCCag8KhiL7tsQ"
+        title="YouTube video player"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        referrerpolicy="strict-origin-when-cross-origin"
+        allowfullscreen>
+    </iframe>
+</div>
+
+    <!-- TABLEAU -->
+    <div class="content-section tableau-section">
+        <h2>Music by the Numbers</h2>
+        <p>
+            Music is more than entertainment. Data can help us understand
+            listening habits, popular genres, and music trends.
+            Explore an interactive Tableau visualization below.
+        </p>
+
+        <!-- TODO: Replace this placeholder with the iframe code
+             from a Tableau Public visualization you choose. -->
+       
+<div class="tableauPlaceholder" id="pigPenTableau">
+    <object class="tableauViz" style="display:none;">
+        <param name="host_url" value="https://public.tableau.com/" />
+        <param name="embed_code_version" value="3" />
+        <param name="path" value="shared/QCGQDFZR9" />
+        <param name="toolbar" value="yes" />
+        <param name="animate_transition" value="yes" />
+        <param name="display_static_image" value="yes" />
+        <param name="display_spinner" value="yes" />
+        <param name="display_overlay" value="yes" />
+        <param name="display_count" value="yes" />
+        <param name="language" value="en-US" />
+    </object>
+</div>
+
+<script type="text/javascript">
+    var divElement = document.getElementById("pigPenTableau");
+    var vizElement = divElement.getElementsByTagName("object")[0];
+
+    vizElement.style.width = "100%";
+    vizElement.style.height = "877px";
+
+    var scriptElement = document.createElement("script");
+    scriptElement.src =
+        "https://public.tableau.com/javascripts/api/viz_v1.js";
+
+    vizElement.parentNode.insertBefore(scriptElement, vizElement);
+</script>
+
+
+    <!-- QUIZ LINK -->
+    <div class="quiz-banner">
+        <h2>Think You Know Music?</h2>
+        <p>Test your music knowledge with the Pig Stock Music Challenge!</p>
+        <a class="main-button" href="quiz.html">Take the Music Quiz</a>
+    </div>
+
+    <!-- FOOTER -->
+    <div class="footer">
+        <p>© 2026 Pig Stock | Made for music lovers</p>
+        <a href="#top">Back to Top ↑</a>
+    </div>
+
+</body>
+</html>

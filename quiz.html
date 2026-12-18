@@ -1,0 +1,304 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pig Stock | Music Challenge</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #4b176e, #a83279, #f07842);
+            color: #29213b;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 25px;
+        }
+
+        .quiz-box {
+            background: white;
+            width: 100%;
+            max-width: 650px;
+            padding: 35px;
+            border-radius: 22px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,.25);
+        }
+
+        h1 {
+            color: #762c83;
+            font-size: 38px;
+            margin-bottom: 5px;
+        }
+
+        .subtitle {
+            color: #a83279;
+            margin-bottom: 25px;
+        }
+
+        .progress {
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .question {
+            font-size: 23px;
+            margin: 20px 0;
+        }
+
+        .answers {
+            display: grid;
+            gap: 12px;
+        }
+
+        .answers button {
+            padding: 14px;
+            border: 2px solid #762c83;
+            border-radius: 12px;
+            background: #f5e9ff;
+            color: #29213b;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .answers button:hover:not(:disabled) {
+            background: #762c83;
+            color: white;
+        }
+
+        .answers button:disabled {
+            cursor: default;
+            opacity: 0.85;
+        }
+
+        .feedback {
+            min-height: 28px;
+            font-weight: bold;
+            margin: 20px 0;
+        }
+
+        .next-button, .restart-button {
+            background: #e65b75;
+            color: white;
+            border: none;
+            padding: 13px 25px;
+            border-radius: 25px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .next-button:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+
+        .home-link {
+            display: block;
+            margin-top: 25px;
+            color: #762c83;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="quiz-box">
+        <h1>🎵 Pig Stock</h1>
+        <p class="subtitle">The Ultimate Music Challenge</p>
+
+        <div id="quiz">
+            <p class="progress" id="progress"></p>
+            <h2 class="question" id="question"></h2>
+
+            <div class="answers" id="answers"></div>
+
+            <p class="feedback" id="feedback"></p>
+
+            <button class="next-button" id="next" disabled>
+                Next Question
+            </button>
+        </div>
+
+        <div id="results" class="hidden">
+            <h2>Quiz Complete!</h2>
+            <p id="final-score"></p>
+            <p id="message"></p>
+            <button class="restart-button" id="restart">
+                Play Again
+            </button>
+        </div>
+
+        <a href="scratch.html" class="home-link">
+            ← Back to Pig Stock
+        </a>
+    </div>
+
+    <script>
+        const questions = [
+            {
+                question: "Which band released the album Abbey Road?",
+                answers: ["Queen", "The Beatles", "Nirvana", "Pink Floyd"],
+                correct: 1
+            },
+            {
+                question: "Who is known as the King of Pop?",
+                answers: ["Elvis Presley", "Prince", "Michael Jackson", "Bruno Mars"],
+                correct: 2
+            },
+            {
+                question: "Which artist released the album 1989?",
+                answers: ["Taylor Swift", "Adele", "Billie Eilish", "Dua Lipa"],
+                correct: 0
+            },
+            {
+                question: "What instrument typically has 88 keys?",
+                answers: ["Guitar", "Drums", "Piano", "Trumpet"],
+                correct: 2
+            },
+            {
+                question: "Which band recorded Bohemian Rhapsody?",
+                answers: ["Queen", "The Rolling Stones", "AC/DC", "Coldplay"],
+                correct: 0
+            },
+            {
+                question: "Which genre is closely associated with improvisation?",
+                answers: ["Country", "Jazz", "Disco", "Pop"],
+                correct: 1
+            }
+        ];
+
+        let currentQuestion = 0;
+        let score = 0;
+        let answered = false;
+
+        const questionElement = document.getElementById("question");
+        const answersElement = document.getElementById("answers");
+        const progressElement = document.getElementById("progress");
+        const feedbackElement = document.getElementById("feedback");
+        const nextButton = document.getElementById("next");
+
+        function showQuestion() {
+            answered = false;
+
+            const current = questions[currentQuestion];
+
+            progressElement.textContent =
+                "Question " + (currentQuestion + 1) +
+                " of " + questions.length +
+                " | Score: " + score;
+
+            questionElement.textContent = current.question;
+            answersElement.innerHTML = "";
+            feedbackElement.textContent = "";
+            nextButton.disabled = true;
+
+            current.answers.forEach(function(answer, index) {
+                const button = document.createElement("button");
+                button.textContent = answer;
+
+                button.addEventListener("click", function() {
+                    selectAnswer(index);
+                });
+
+                answersElement.appendChild(button);
+            });
+        }
+
+        function selectAnswer(selected) {
+            if (answered) return;
+
+            answered = true;
+
+            const correct = questions[currentQuestion].correct;
+            const buttons = answersElement.querySelectorAll("button");
+
+            buttons.forEach(function(button, index) {
+                button.disabled = true;
+
+                if (index === correct) {
+                    button.style.backgroundColor = "#b7edc5";
+                }
+
+                if (index === selected && selected !== correct) {
+                    button.style.backgroundColor = "#ffc1c1";
+                }
+            });
+
+            if (selected === correct) {
+                score++;
+                feedbackElement.textContent = "Correct! Great job! 🎉";
+                feedbackElement.style.color = "green";
+            } else {
+                feedbackElement.textContent =
+                    "Not quite! The correct answer is " +
+                    questions[currentQuestion].answers[correct] + ".";
+                feedbackElement.style.color = "red";
+            }
+
+            nextButton.disabled = false;
+            progressElement.textContent =
+                "Question " + (currentQuestion + 1) +
+                " of " + questions.length +
+                " | Score: " + score;
+        }
+
+        nextButton.addEventListener("click", function() {
+            currentQuestion++;
+
+            if (currentQuestion < questions.length) {
+                showQuestion();
+            } else {
+                showResults();
+            }
+        });
+
+        function showResults() {
+            document.getElementById("quiz").classList.add("hidden");
+            document.getElementById("results").classList.remove("hidden");
+
+            document.getElementById("final-score").textContent =
+                "You scored " + score + " out of " + questions.length + "!";
+
+            let message;
+
+            if (score === questions.length) {
+                message = "Perfect score! You're a music legend! 🏆";
+            } else if (score >= 4) {
+                message = "Great work! You know your music! 🎸";
+            } else {
+                message = "Keep listening and try again! 🎧";
+            }
+
+            document.getElementById("message").textContent = message;
+        }
+
+        document.getElementById("restart").addEventListener("click", function() {
+            currentQuestion = 0;
+            score = 0;
+
+            document.getElementById("results").classList.add("hidden");
+            document.getElementById("quiz").classList.remove("hidden");
+
+            showQuestion();
+        });
+
+        showQuestion();
+    </script>
+
+</body>
+</html>

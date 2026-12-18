@@ -1,0 +1,213 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Pig Stock | Home</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f8f5fc;
+        }
+
+        .navbar {
+            background-color: #35134f;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #4b176e, #a83279, #f07842);
+            color: white;
+            padding: 100px 20px;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 65px;
+            font-weight: bold;
+            letter-spacing: 5px;
+        }
+
+        .hero p {
+            font-size: 20px;
+        }
+
+        .project-card {
+            border: none;
+            border-radius: 15px;
+            transition: transform 0.2s;
+            height: 100%;
+        }
+
+        .project-card:hover {
+            transform: translateY(-6px);
+        }
+
+        .project-card .card-body {
+            padding: 30px;
+        }
+
+        .btn-purple {
+            background-color: #762c83;
+            color: white;
+        }
+
+        .btn-purple:hover {
+            background-color: #a83279;
+            color: white;
+        }
+
+        footer {
+            background-color: #29213b;
+            color: white;
+            text-align: center;
+            padding: 25px;
+            margin-top: 60px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="index.html">
+                PIG STOCK
+            </a>
+
+            <button class="navbar-toggler" type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#navbarMenu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarMenu">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="resume.html">Résumé</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="scratch.html">Explore Music</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="quiz.html">Music Quiz</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="container">
+            <h1>PIG STOCK</h1>
+
+            <p class="mt-3">
+                Discover music. Explore artists. Test your knowledge.
+            </p>
+
+            <a href="scratch.html" class="btn btn-light btn-lg mt-3">
+                Explore Pig Stock
+            </a>
+        </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section class="container py-5 text-center">
+        <h2 class="fw-bold">Welcome to Pig Stock</h2>
+
+        <p class="lead mt-3">
+            Pig Stock is a music-themed website created for people
+            who enjoy discovering artists, exploring different genres,
+            and learning more about the music they love.
+        </p>
+
+        <p>
+            Explore the website to discover music, interact with
+            visualizations, and challenge yourself with our music quiz.
+        </p>
+    </section>
+
+    <!-- WEBSITE FEATURES -->
+    <section class="container pb-5">
+        <h2 class="text-center fw-bold mb-4">Explore the Website</h2>
+
+        <div class="row g-4">
+
+            <div class="col-md-4">
+                <div class="card project-card shadow-sm">
+                    <div class="card-body text-center">
+                        <h3>🎸 Music Discovery</h3>
+
+                        <p>
+                            Explore music genres, artists, videos,
+                            and interesting music statistics.
+                        </p>
+
+                        <a href="scratch.html"
+                           class="btn btn-purple">
+                            Explore Music
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card project-card shadow-sm">
+                    <div class="card-body text-center">
+                        <h3>🎵 Music Challenge</h3>
+
+                        <p>
+                            Think you know your music?
+                            Test your knowledge with our interactive quiz.
+                        </p>
+
+                        <a href="quiz.html"
+                           class="btn btn-purple">
+                            Take the Quiz
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card project-card shadow-sm">
+                    <div class="card-body text-center">
+                        <h3>📄 My Résumé</h3>
+
+                        <p>
+                            Learn more about my education,
+                            experience, and professional skills.
+                        </p>
+
+                        <a href="resume.html"
+                           class="btn btn-purple">
+                            View Résumé
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p class="mb-0">© 2026 Pig Stock | Music and Creativity</p>
+    </footer>
+
+    <!-- Bootstrap JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
